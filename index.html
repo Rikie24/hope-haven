@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hope Haven | Counseling & Support</title>
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      background: #f4f8f7;
+      color: #333;
+      line-height: 1.6;
+    }
+    header {
+      background: #2e8b8b;
+      color: white;
+      padding: 20px;
+      text-align: center;
+    }
+    header img {
+      max-width: 120px;
+      margin-bottom: 10px;
+    }
+    nav {
+      background: #1f6f6f;
+      padding: 10px;
+      text-align: center;
+    }
+    nav a {
+      color: white;
+      margin: 0 15px;
+      text-decoration: none;
+      font-weight: bold;
+    }
+    section {
+      padding: 30px;
+      max-width: 900px;
+      margin: auto;
+    }
+    .card {
+      background: white;
+      padding: 20px;
+      margin-bottom: 20px;
+      border-radius: 8px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    }
+    .card img {
+      width: 100%;
+      border-radius: 8px;
+      margin-bottom: 15px;
+    }
+    footer {
+      background: #2e8b8b;
+      color: white;
+      text-align: center;
+      padding: 15px;
+    }
+    .btn {
+      display: inline-block;
+      background: #2e8b8b;
+      color: white;
+      padding: 10px 20px;
+      border-radius: 5px;
+      text-decoration: none;
+      margin-top: 10px;
+      border: none;
+      cursor: pointer;
+    }
+    input, textarea {
+      width: 100%;
+      padding: 10px;
+      margin: 8px 0;
+      border-radius: 5px;
+      border: 1px solid #ccc;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <img src="https://images.unsplash.com/photo-1521791136064-7986c2920216?w=300" alt="Hope Haven Logo">
+  <h1>Hope Haven</h1>
+  <p>A safe space for healing, support, and guidance</p>
+</header>
+
+<nav>
+  <a href="#about">About</a>
+  <a href="#services">Services</a>
+  <a href="#support">Get Help</a>
+  <a href="#contact">Contact</a>
+</nav>
+
+<section id="about">
+  <div class="card">
+    <img src="https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?w=1200" alt="Counseling Support">
+    <h2>About Us</h2>
+    <p>Hope Haven is a counseling and emotional support platform created to help individuals going through stress, depression, relationship challenges, anxiety, and life transitions.</p>
+  </div>
+</section>
+
+<section id="services">
+  <div class="card">
+    <img src="https://images.unsplash.com/photo-1526256262350-7da7584cf5eb?w=1200" alt="Our Services">
+    <h2>Our Services</h2>
+    <ul>
+      <li>Emotional counseling & mental wellness support</li>
+      <li>Relationship and family guidance</li>
+      <li>Stress, anxiety & depression support</li>
+      <li>Youth and student counseling</li>
+      <li>Confidential one-on-one sessions</li>
+    </ul>
+  </div>
+</section>
+
+<section id="support">
+  <div class="card">
+    <h2>Need Immediate Support?</h2>
+    <p>Reach out anytime. You are not alone.</p>
+    <a class="btn" href="https://wa.me/254768902183" target="_blank">Chat on WhatsApp</a>
+    <a class="btn" href="tel:+254768902183">Call Now</a>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="card">
+    <h2>Contact Us</h2>
+    <!-- Interactive Form Playground (No activation needed) -->
+    <form action="https://formsubmit.co/ajax/erickkinyua2351@gmail.com" method="POST" id="contactForm">
+      <input type="hidden" name="_captcha" value="false">
+      <input type="hidden" name="_subject" value="New Counseling Message">
+
+      <label>Your Name</label>
+      <input type="text" name="name" required>
+
+      <label>Email or Phone</label>
+      <input type="text" name="contact" required>
+
+      <label>Your Message</label>
+      <textarea name="message" rows="5" required></textarea>
+
+      <button class="btn" type="submit">Send Message</button>
+    </form>
+    <p id="formResponse" style="color:green; margin-top:10px;"></p>
+    <p><strong>Phone:</strong> +254 768 902 183</p>
+    <p><strong>Email:</strong> erickkinyua2351@gmail.com</p>
+  </div>
+</section>
+
+<footer>
+  <p>© 2025 Hope Haven | Confidential • Caring • Supportive</p>
+</footer>
+
+<script>
+// Handle form submission using AJAX for interactive playground
+const form = document.getElementById('contactForm');
+const responseMsg = document.getElementById('formResponse');
+
+form.addEventListener('submit', async function(e) {
+  e.preventDefault();
+  const formData = new FormData(form);
+  try {
+    const res = await fetch(form.action, {
+      method: form.method,
+      body: formData,
+      headers: {
+        'Accept': 'application/json'
+      }
+    });
+    if(res.ok) {
+      responseMsg.textContent = 'Your message has been sent successfully!';
+      form.reset();
+    } else {
+      responseMsg.textContent = 'Oops! Something went wrong. Try again.';
+    }
+  } catch(err) {
+    responseMsg.textContent = 'Error sending message. Please try later.';
+  }
+});
+</script>
+
+</body>
+</html>
